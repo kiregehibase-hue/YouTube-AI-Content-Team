@@ -1,61 +1,46 @@
-# YouTube AI Content Team
+# YouTube Viral Bot
 
-**An AI-assisted workflow for researching, producing, quality-checking, and publishing YouTube content.**
+Automated YouTube content pipeline: research a trending topic, write a high-retention script, optimize SEO, plan the thumbnail, generate cross-platform captions, and upload — as one resumable workflow.
 
-## Overview
+## Pipeline
 
-YouTube AI Content Team is an actively developed content-production project intended to coordinate a repeatable workflow from topic research through finished video output and channel publishing.
+Seven steps, each persisting state to `memory/workflow_state.json` so an interrupted run resumes where it left off:
 
-The project is associated with the Hermes AI Business Team Maker and is intended to operate as a specialist content team rather than as an unrestricted autonomous agent.
+```
+Research → Script → SEO → Edit → Thumbnail → Cross-post → Upload
+```
 
-## Intended production workflow
+## Features
 
-1. Research topics and audience demand.
-2. Develop and validate a video concept.
-3. Draft a script.
-4. Analyse and revise the script.
-5. Produce video assets and compositions.
-6. Render video output.
-7. Run quality assurance.
-8. Evaluate thumbnail and title options.
-9. Prepare publishing metadata.
-10. Publish eligible finished content through the authorized YouTube workflow.
+- **Trend research** — YouTube, Google Trends, and Reddit scraping with hook generation
+- **Script writer** — high-retention script generator built on proven hook templates
+- **SEO optimizer** — title scoring, description generation, tag optimization
+- **Video editing** — FFmpeg-driven crop, trim, and text overlay
+- **Thumbnail planner** — concepts, color palettes, and editing instructions
+- **Cross-post generator** — captions for TikTok, Instagram, Facebook, X, and LinkedIn
+- **Analytics reflection** — KPI tracking against configured benchmarks
+- **YouTube upload** — OAuth 2.0 flow with the YouTube Data API
 
-## Content formats and goals
+## Setup
 
-The project is being developed with goals of producing approximately 2–3 long-form videos and 4–5 Shorts per day. These are production targets, not verified current output or guaranteed results.
+```bash
+pip install -r requirements.txt
 
-A channel growth objective is to reach 5,000 watch hours by 2027-01-25. This is a target, not an achieved result or a guarantee.
+# One-time OAuth setup (requires your own client secret from Google Cloud Console)
+python setup_oauth.py
 
-## Reach and performance improvement
+# Run the full pipeline
+python main.py run --niche gaming
 
-The team is intended to monitor available channel analytics and investigate low-view or zero-view uploads using signals such as:
+# Or run individual steps
+python main.py research
+python main.py script
+python main.py seo
+python main.py thumbnail
+```
 
-- Impressions and click-through rate
-- Traffic sources
-- Audience retention
-- Topic demand
-- Titles and thumbnails
-- Publication timing
+Configuration (niche, schedule, paths, hooks, benchmarks) lives in `config.yaml`.
 
-Recommendations should be evidence-based and must not rely on misleading metadata, artificial engagement, bots, or guaranteed-view claims.
+## Credentials
 
-## Publishing and authorization
-
-Automatic upload and public publishing of qualifying finished videos to the user's connected YouTube channel has been authorized for this project. This authorization is limited to that YouTube publishing workflow.
-
-It does not authorize comments, spending, deleting files, publishing to other social platforms, or unrelated external actions. Other platforms require their own explicit authorization. All publishing must remain compliant with platform policies and applicable account permissions.
-
-## Technology and resource principles
-
-The project uses a Remotion-based video production workflow and is developed with a preference for free and open-source resources. External dependencies and integrations should be reviewed for licence, security, maintenance, dependencies, and hardware requirements before use.
-
-## Project status
-
-**Under active development — not represented as production-ready.**
-
-The existence of this repository does not mean that every workflow stage, integration, analytics connection, or publishing feature is complete. Current implementation and deployment status must be verified against the source code and runtime environment.
-
-## Security
-
-Never commit API keys, OAuth tokens, passwords, private channel data, cookies, or other credentials. Use secure local configuration and the platform's supported authorization mechanisms.
+Place your own `youtube_client_secret.json` (from Google Cloud Console) in the project root. It and the generated `token_youtube.json` are gitignored. The optional AI integration reads `XAI_API_KEY` from the environment.

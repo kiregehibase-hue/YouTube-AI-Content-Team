@@ -1,0 +1,52 @@
+# YouTube Viral Bot - Dependencies
+
+# Google OAuth & API
+google-auth-oauthlib>=1.2.0
+google-auth-httplib2>=0.2.0
+google-api-python-client>=2.120.0
+
+# Logging
+loguru>=0.7.2
+
+# Automation & Scheduling
+schedule>=1.2.1
+
+# JSON handling (built into Python, but for compatibility)
+orjson>=3.9.0
+
+# HTTP requests
+requests>=2.31.0
+
+# Video Editing (FFmpeg)
+ffmpeg-python>=0.2.0
+imageio-ffmpeg>=0.4.0
+
+# YAML config
+pyyaml>=6.0.1
+
+# Web scraping (trend research)
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# Google Trends (trend research)
+pytrends>=4.9.0
+
+# Path handling
+pathlib2>=2.3.7; python_version < '3.4'
+
+# Date/time utilities (built-in)
+# datetime - stdlib
+# timedelta - stdlib
+
+# Browser Automation (TikTok upload)
+playwright>=1.40.0
+
+# AI Integration (Grok / OpenAI-compatible)
+openai>=1.0.0
+# PDF parsing and web search
+pypdf>=7.4.2
+ddgs>=9.16.1
+google-auth>=2.63.7
+
+# Original MIDI music generation
+pretty_midi==0.2.11.post0

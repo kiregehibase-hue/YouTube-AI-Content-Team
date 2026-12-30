@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.bak
+*backup*
+.venv/
+venv/
+
+# Secrets and local configuration
+.env
+.env.*
+config.yaml
+token*.json
+*client_secret*.json
+
+# Generated and local data
+assets/
+exports/
+logs/
+memory/
+models/
+raw_footage/
+state/
+thumbnails/
+scripts/
+seo/
+tools/
+
+# Remotion dependencies and generated media
+remotion-claude-video/node_modules/
+remotion-claude-video/public/
